@@ -85,3 +85,15 @@ app.put('/update/:id', async (req, res) => {
         res.status(500).json({ message: err.message });
     }
 });
+app.delete('/delete/:id', async (req, res) => {
+    try{
+        const deletedUser = await practiceModel.findByIdAndDelete(req.params.id);
+        res.status(200).json({
+            status: 'success',
+            message: 'User deleted successfully',
+            deletedUser
+        });
+    } catch (err) {
+        res.status(500).json({ message: err.message });
+    }
+});
